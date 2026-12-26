@@ -128,6 +128,24 @@ a{color:inherit;}
   color:var(--ink-soft);
   margin:14px 0 30px;
 }
+.guest-greeting{margin-bottom:6px;}
+.guest-label{
+  font-family:var(--serif);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-size:.72rem;
+  color:var(--ink-soft);
+  margin:0;
+}
+.guest-name{
+  font-family:var(--script);
+  font-size:clamp(2rem,6.5vw,2.8rem);
+  color:var(--wine-800);
+  line-height:1.2;
+  margin:8px 0 10px;
+  word-break:break-word;
+}
+.guest-greeting:not([hidden]) + .envelope-names{font-size:clamp(2rem,6vw,3rem);margin:4px 0 28px;}
 .btn-open{
   font-family:var(--serif);
   letter-spacing:.14em;

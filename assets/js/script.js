@@ -16,6 +16,21 @@ var fbApp = initializeApp(firebaseConfig);
 var db = getFirestore(fbApp);
 var wishesCol = collection(db, 'wishes');
 
+// ---------- Tên khách mời từ link (?to=Tên khách) ----------
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var guest = (params.get('to') || '').trim().slice(0, 80);
+  if (!guest) return;
+  var box = document.getElementById('guest-greeting');
+  var nameEl = document.getElementById('guest-name');
+  if (!box || !nameEl) return;
+  nameEl.textContent = guest;
+  box.hidden = false;
+  var sub = document.querySelector('.envelope-sub');
+  if (sub) sub.style.display = 'none';
+  document.title = 'Thân mời ' + guest + ' - Nhất & Trang';
+})();
+
 // ---------- Envelope intro ----------
 var overlay = document.getElementById('envelope-overlay');
 var openBtn = document.getElementById('open-invite');
